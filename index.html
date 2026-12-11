@@ -150,8 +150,22 @@
     .addr div { display: flex; gap: 12px; align-items: flex-start; }
     .addr svg { width: 22px; height: 22px; color: var(--leaf); flex-shrink: 0; margin-top: 2px; }
     .addr a { color: var(--leaf); font-weight: 600; text-decoration: none; }
-    .map { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16/10; background: var(--leaf-3); }
-    .map iframe { width: 100%; height: 100%; border: 0; display: block; }
+    /* Map card: a drawn map that opens Google Maps (embedded Google maps are blocked in some phone in-app browsers, e.g. Instagram) */
+    .map { position: relative; display: grid; place-items: center; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16/10; text-decoration: none; color: var(--ink);
+      background-color: #eef3ea;
+      background-image:
+        linear-gradient(28deg, transparent 47%, #ffffff 47%, #ffffff 53%, transparent 53%),
+        linear-gradient(-62deg, transparent 48.5%, #fbe9b7 48.5%, #fbe9b7 51.5%, transparent 51.5%),
+        linear-gradient(90deg, transparent 70%, #d8e9cf 70%, #d8e9cf 86%, transparent 86%),
+        linear-gradient(0deg, transparent 12%, #d8e9cf 12%, #d8e9cf 26%, transparent 26%),
+        repeating-linear-gradient(0deg, transparent 0 38px, #e2e9dd 38px 40px),
+        repeating-linear-gradient(90deg, transparent 0 46px, #e2e9dd 46px 48px); }
+    .map .pin { display: grid; justify-items: center; gap: 6px; transform: translateY(-18px); }
+    .map .pin svg { width: 46px; height: 46px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+    .map .label { background: #fff; border-radius: 10px; padding: 6px 12px; font-size: .85rem; font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,.12); text-align: center; }
+    .map .go { position: absolute; right: 12px; bottom: 12px; background: var(--leaf); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: .85rem; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+    .map:hover .go, .map:focus-visible .go { background: var(--leaf-2); }
+    .map:focus-visible { outline: 3px solid var(--leaf-2); outline-offset: 3px; }
 
 
 
@@ -398,10 +412,10 @@
             <div><svg><use href="#i-phone" /></svg><a href="tel:+919121245654">+91 91212 45654</a></div>
             <div><svg><use href="#i-wa" /></svg><a href="https://wa.me/919121245654" target="_blank" rel="noopener">WhatsApp us</a></div>
           </div>
-          <div class="map">
-            <iframe title="Map: AVN Bio Products, near BGR Rock Garden, Chinthagattu, Hanamkonda" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=BGR%20Rock%20Garden%2C%20Chinthagattu%2C%20Hanamkonda%2C%20Telangana&amp;output=embed"></iframe>
-          </div>
+          <a class="map" href="https://www.google.com/maps/dir/?api=1&amp;destination=BGR%20Rock%20Garden%2C%20Chinthagattu%2C%20Hanamkonda%2C%20Telangana" target="_blank" rel="noopener" aria-label="Get directions to AVN Bio Products in Google Maps">
+            <span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" fill="#c2410c" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="10" r="3" fill="#fff"/></svg><span class="label">AVN Bio Products</span></span>
+            <span class="go">Get directions →</span>
+          </a>
           <p class="small" style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&amp;query=BGR%20Rock%20Garden%20Chinthagattu%20Hanamkonda" target="_blank" rel="noopener">Open in Google Maps →</a> · Please call before visiting.</p>
         </div>
       </div>
